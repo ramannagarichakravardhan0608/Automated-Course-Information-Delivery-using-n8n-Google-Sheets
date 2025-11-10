@@ -1,0 +1,391 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1VmTJ49Jl4A60rPZV5ywTTautaBgYecSbONGMMkD2C78",
+          "mode": "list",
+          "cachedResultName": "enquriy data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VmTJ49Jl4A60rPZV5ywTTautaBgYecSbONGMMkD2C78/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VmTJ49Jl4A60rPZV5ywTTautaBgYecSbONGMMkD2C78/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        -176
+      ],
+      "id": "70a476f7-a096-4673-8de9-d750d7e3c061",
+      "name": "trigger when a new node has been added",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "GaD0OfEH1mRW3IqV",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Enqiury Form",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name }},\n   thanks for choosing innomertics ,please fill the form \n\nregisition link :https://forms.gle/LfFW2obEjmBo3JYS6\n\nthank you from \nR Chakravardhan",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        -192
+      ],
+      "id": "9aa85add-49e1-403c-87c0-6bdac043ac09",
+      "name": "Send a message",
+      "webhookId": "2a27b32d-af80-4069-8afd-7e9c809bd4fe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9BkVnSgLJNg4RR27",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1PfpcDgDL3D0RcIkcnF4JsZsayTRvs53z79cR9W-VGBc",
+          "mode": "list",
+          "cachedResultName": "student form",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PfpcDgDL3D0RcIkcnF4JsZsayTRvs53z79cR9W-VGBc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1998151811,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PfpcDgDL3D0RcIkcnF4JsZsayTRvs53z79cR9W-VGBc/edit#gid=1998151811"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        80
+      ],
+      "id": "94b58ca4-2d7f-45e1-a5a2-0f27cfc9ea66",
+      "name": "trigger when a new node has been added1",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "GaD0OfEH1mRW3IqV",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Course }}",
+                    "rightValue": "ai",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a90ce645-8c11-452e-83b0-05e4cdb5caaf"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ai"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f93c802c-e4a0-465e-bb24-885f455b61ff",
+                    "leftValue": "={{ $json.Course }}",
+                    "rightValue": "data science",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ds"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f7da83fd-a0d8-4b74-b436-99ea1194c10f",
+                    "leftValue": "={{ $json.Course }}",
+                    "rightValue": "data analyst",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "da"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b7e47124-7d46-49a6-83c9-ff482a7e762c",
+                    "leftValue": "={{ $json.Course }}",
+                    "rightValue": "full stack developer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fsd"
+            }
+          ]
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -304,
+        48
+      ],
+      "id": "9a1e07c9-8584-4095-8d50-9ace27a02374",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "course datails",
+        "emailType": "text",
+        "message": "=Hi {{ $json[\"Name\\n\"] }},\n\n\n    Thanks for choosing Innomatics. Below are the course details\n\nCourse Starting Day: 10-12-2025\nCourse Duration: 8 months\n\nCourse Curriculum:\n1) N8N\n2) GIT AND GITHUB\n3) LANGCHAIN\n4) CREW AI\n5) LANGGRAPH\n6) LANGSMITH\n7) LANSERVE\n8) LANGFUSE\n\nEXT: PROMPT ENGINEERING\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        -80
+      ],
+      "id": "da96c3e5-5cf3-4ac6-8649-d22684a20cd7",
+      "name": "Send a message1",
+      "webhookId": "5b3c647a-dd01-45fe-a402-f8ccaa40fc13",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9BkVnSgLJNg4RR27",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "course datails",
+        "emailType": "text",
+        "message": "=Hi {{ $json[\"Name\\n\"] }},\n\n\n    Thanks for choosing Innomatics. Below are the course details\n\nCourse Starting Day: 10-12-2025\nCourse Duration: 8 months\n\nCourse Curriculum:\n1) N8N\n2) GIT AND GITHUB\n3) LANGCHAIN\n4) CREW AI\n5) LANGGRAPH\n6) LANGSMITH\n7) LANSERVE\n8) LANGFUSE\n\nEXT: PROMPT ENGINEERING",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        96,
+        48
+      ],
+      "id": "ae04f331-0f3b-4b62-9dc8-5fdd145ae1d9",
+      "name": "Send a message2",
+      "webhookId": "5b3c647a-dd01-45fe-a402-f8ccaa40fc13",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9BkVnSgLJNg4RR27",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "course datails",
+        "emailType": "text",
+        "message": "=Hi {{ $json[\"Name\\n\"] }},\n\n\n    Thanks for choosing Innomatics. Below are the course details\n\nCourse Starting Day: 10-12-2025\nCourse Duration: 8 months\n\nCourse Curriculum:\n1) N8N\n2) GIT AND GITHUB\n3) LANGCHAIN\n4) CREW AI\n5) LANGGRAPH\n6) LANGSMITH\n7) LANSERVE\n8) LANGFUSE\n\nEXT: PROMPT ENGINEERING",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        112,
+        192
+      ],
+      "id": "d1c22868-3a5f-4fc5-b9f1-0e9f86dea0ed",
+      "name": "Send a message3",
+      "webhookId": "5b3c647a-dd01-45fe-a402-f8ccaa40fc13",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9BkVnSgLJNg4RR27",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "course datails",
+        "emailType": "text",
+        "message": "=Hi {{ $json[\"Name\\n\"] }},\n\n\n    Thanks for choosing Innomatics. Below are the course details\n\nCourse Starting Day: 10-12-2025\nCourse Duration: 8 months\n\nCourse Curriculum:\n1) N8N\n2) GIT AND GITHUB\n3) LANGCHAIN\n4) CREW AI\n5) LANGGRAPH\n6) LANGSMITH\n7) LANSERVE\n8) LANGFUSE\n\nEXT: PROMPT ENGINEERING\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        160,
+        336
+      ],
+      "id": "246496a3-b891-4560-9b75-c96beb9c089a",
+      "name": "Send a message4",
+      "webhookId": "5b3c647a-dd01-45fe-a402-f8ccaa40fc13",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9BkVnSgLJNg4RR27",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "trigger when a new node has been added": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "trigger when a new node has been added1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "be6c9ac0-884b-4f8b-8821-2d1d3b3504d2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dfc2a6f431a0260ea921ed643447ecb957a58094fad7c5237ef6dc91688cbb0e"
+  },
+  "id": "DeoEEuBpDoz1N42C",
+  "tags": []
+}
